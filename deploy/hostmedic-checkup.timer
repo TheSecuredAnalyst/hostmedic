@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly hostmedic check-up
+
+[Timer]
+OnCalendar=Sun *-*-* 10:00
+Persistent=true
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

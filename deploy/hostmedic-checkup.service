@@ -1,0 +1,10 @@
+[Unit]
+Description=hostmedic full health check-up
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/hostmedic checkup
+Nice=15
+IOSchedulingClass=idle
+EnvironmentFile=-/etc/hostmedic/env

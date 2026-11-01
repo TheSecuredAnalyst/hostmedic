@@ -1,0 +1,34 @@
+# /etc/hostmedic/config.yaml - every key is optional; see hostmedic/config.py for all defaults.
+
+# observe = report only | approve = queue/ask before acting | auto = act up to max_auto_risk, queue the rest
+mode: auto
+
+policy:
+  max_auto_risk: safe          # safe: caches/journal/tmp only. moderate adds restarts/renice/autoremove. destructive adds kill/truncate.
+  cooldown_s: 900
+  ai_min_confidence: 0.6
+  protected_users: []          # processes owned by these users are never touched
+  restartable_services: []     # empty = any failed service not in protected_services
+
+thresholds:
+  disk_warn_pct: 85
+  disk_crit_pct: 93
+  proc_cpu_sustain_s: 300      # be patient before calling something a CPU hog
+
+ai:
+  provider: ollama
+  ollama_model: qwen2.5:7b
+  fallback_provider: null      # set to anthropic and put ANTHROPIC_API_KEY=... in /etc/hostmedic/env (chmod 600)
+
+rollback:
+  snapshot: auto               # Timeshift snapshot before autoremove / purge / security updates (if set up)
+  require_snapshot: false      # true = refuse those actions when no snapshot could be taken
+  keep_days: 30
+
+notify:
+  desktop: true
+  webhook_url: null            # Slack/Teams/Discord incoming webhook
+
+watch:
+  interval_s: 60
+  ai_on_severity: critical

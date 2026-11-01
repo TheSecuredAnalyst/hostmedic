@@ -1,0 +1,21 @@
+[Unit]
+Description=hostmedic - detect and remediate host problems
+After=network-online.target
+Wants=network-online.target
+# a broken install must not retry forever (it restarted every 30 s after the python upgrade)
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/hostmedic watch
+Restart=always
+RestartSec=30
+Nice=10
+IOSchedulingClass=idle
+# Runs as root: apt/autoremove need /usr,/boot,/etc and kill/restart need full process access,
+# so no filesystem sandboxing. Safety comes from the fixed action catalogue + policy gate.
+EnvironmentFile=-/etc/hostmedic/env
+
+[Install]
+WantedBy=multi-user.target

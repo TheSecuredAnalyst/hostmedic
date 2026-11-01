@@ -1,0 +1,7 @@
+# Instant reaction when a hooked unit fails. Hook a unit with:  sudo hostmedic hook-unit nginx.service
+[Unit]
+Description=hostmedic: react to failure of %i
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/hostmedic trigger --reason "unit failed: %i"
