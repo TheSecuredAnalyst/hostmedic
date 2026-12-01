@@ -35,7 +35,7 @@ NEEDRESTART-KSTA: 3
 NEEDRESTART-UCSTA: 1
 NEEDRESTART-SVC: nginx.service
 NEEDRESTART-SVC: php8.3-fpm.service
-NEEDRESTART-SESS: evillair @ session #2
+NEEDRESTART-SESS: alice @ session #2
 """
     r = C.parse_needrestart(out)
     assert r["kernel_status"] == 3 and r["kernel_expected"] == "7.0.0-41-generic"

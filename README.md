@@ -74,9 +74,20 @@ hostmedic trigger --reason "..."    # ask the watcher for an immediate cycle
 ## Install as a service
 
 ```bash
-sudo ./deploy/install.sh            # /opt/hostmedic venv, /etc/hostmedic/config.yaml, watch service + weekly timer
+git clone https://github.com/TheSecuredAnalyst/hostmedic && cd hostmedic
+sudo ./deploy/install.sh                # /opt/hostmedic venv, /etc/hostmedic/config.yaml, watch service + weekly timer
+sudo ./deploy/install.sh --no-services  # program only: install or repair, leave services as they are
 journalctl -u hostmedic-watch -f
 ```
+
+Re-run the installer after a system Python upgrade: it rebuilds the virtual environment.
+
+## Use it from a web page: hostwatch
+
+[hostwatch](https://github.com/TheSecuredAnalyst/hostwatch) is a friendly web dashboard that explains in plain English what your PC is doing. Its **Fix this** and **Free up space** buttons go through hostmedic's action catalogue, so the same safety model applies.
+
+- **Clean-ups that need root** run the root-owned `/opt/hostmedic/bin/hostmedic` through `pkexec`. The installer adds a polkit action (`deploy/org.hostmedic.run.policy`), so the password prompt shows the exact command it's asking to run.
+- **The copy in a user's home directory is never run as root.** Anything running as that user could edit it.
 
 The default installed config is `mode: auto` with `max_auto_risk: safe`. Cache, journal and tmp cleanups run unattended. Restarts, kills, autoremove and updates are queued for your approval, and you get a desktop notification when that happens.
 
@@ -85,3 +96,7 @@ The default installed config is `mode: auto` with `max_auto_risk: safe`. Cache, 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]' && .venv/bin/pytest
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).

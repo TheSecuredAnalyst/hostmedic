@@ -7,6 +7,8 @@ name = "hostmedic"
 version = "0.2.0"
 description = "Detect AND fix Ubuntu host problems (disk, processes, services, outdated/redundant packages) with a policy-gated AI co-pilot"
 requires-python = ">=3.10"
+license = {text = "MIT"}
+readme = "README.md"
 dependencies = ["psutil>=5.9", "PyYAML>=6"]
 
 [project.optional-dependencies]

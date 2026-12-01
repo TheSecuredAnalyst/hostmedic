@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Lets the hostwatch page (or anyone) run the ROOT-OWNED hostmedic through
+     pkexec with a clear password prompt. The command still asks for an
+     administrator password every time; this file only names and explains it. -->
+<policyconfig>
+  <vendor>hostmedic</vendor>
+  <action id="org.hostmedic.run">
+    <description>Run a hostmedic maintenance action</description>
+    <message>hostmedic needs your password to run this maintenance action as administrator: $(command_line)</message>
+    <icon_name>utilities-system-monitor</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/opt/hostmedic/bin/hostmedic</annotate>
+  </action>
+</policyconfig>
